@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["test"],
+  "references": [
+    {
+      "path": "tsconfig.src.json"
+    },
+    {
+      "path": "../../packages/config/tsconfig.src.json"
+    },
+    {
+      "path": "../../packages/db/tsconfig.src.json"
+    },
+    {
+      "path": "../../packages/observability/tsconfig.src.json"
+    },
+    {
+      "path": "../../packages/test-utils/tsconfig.src.json"
+    }
+  ],
+  "compilerOptions": {
+    "types": ["bun", "vitest/globals"],
+    "tsBuildInfoFile": ".tsbuildinfo/test.tsbuildinfo",
+    "rootDir": "test",
+    "noEmit": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@kernel/sim",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic receipts, scripted provider, simulated finance, drill script",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kernel/db": "workspace:*",
+    "@kernel/domain": "workspace:*",
+    "@kernel/receipts": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*"
+  }
+}

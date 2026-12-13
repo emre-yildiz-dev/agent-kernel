@@ -1,0 +1,1015 @@
+{
+  "type": "base",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "1dd8fbbd-e2b9-48b1-a945-2c0bbc30cc7c",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "archive"],
+      "writes": ["s|sch|archive", "n|sch|archive", "e|sch|archive"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "auth"],
+      "writes": ["s|sch|auth", "n|sch|auth", "e|sch|auth"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "cluster"],
+      "writes": ["s|sch|cluster", "n|sch|cluster", "e|sch|cluster"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "memory"],
+      "writes": ["s|sch|memory", "n|sch|memory", "e|sch|memory"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "projection"],
+      "writes": ["s|sch|projection", "n|sch|projection", "e|sch|projection"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "record"],
+      "writes": ["s|sch|record", "n|sch|record", "e|sch|record"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "settings"],
+      "writes": ["s|sch|settings", "n|sch|settings", "e|sch|settings"]
+    },
+    {
+      "statementType": "create_schema",
+      "statementTarget": ["schema", "sim"],
+      "writes": ["s|sch|sim", "n|sch|sim", "e|sch|sim"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "projection", "energy"],
+      "writes": [
+        "s|tbl|projection.energy",
+        "n|tbl|projection.energy",
+        "e|tbl|projection.energy",
+        "n|rel|projection.energy",
+        "n|type|projection.energy",
+        "n|rel|projection.energy_dimensions"
+      ],
+      "reads": ["n|sch|projection"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "projection", "jobs"],
+      "writes": [
+        "s|tbl|projection.jobs",
+        "n|tbl|projection.jobs",
+        "e|tbl|projection.jobs",
+        "n|rel|projection.jobs",
+        "n|type|projection.jobs",
+        "n|rel|projection.jobs_pkey"
+      ],
+      "reads": ["n|sch|projection"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "projection", "judged_pool"],
+      "writes": [
+        "s|tbl|projection.judged_pool",
+        "n|tbl|projection.judged_pool",
+        "e|tbl|projection.judged_pool",
+        "n|rel|projection.judged_pool",
+        "n|type|projection.judged_pool",
+        "n|rel|projection.judged_pool_pkey"
+      ],
+      "reads": ["n|sch|projection"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "projection", "ladder"],
+      "writes": [
+        "s|tbl|projection.ladder",
+        "n|tbl|projection.ladder",
+        "e|tbl|projection.ladder",
+        "n|rel|projection.ladder",
+        "n|type|projection.ladder",
+        "n|rel|projection.ladder_pkey"
+      ],
+      "reads": ["n|sch|projection"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "projection", "queue"],
+      "writes": [
+        "s|tbl|projection.queue",
+        "n|tbl|projection.queue",
+        "e|tbl|projection.queue",
+        "n|rel|projection.queue",
+        "n|type|projection.queue",
+        "n|rel|projection.queue_pkey",
+        "n|rel|projection.queue_working_day_position"
+      ],
+      "reads": ["n|sch|projection"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "record", "events"],
+      "writes": [
+        "s|tbl|record.events",
+        "n|tbl|record.events",
+        "e|tbl|record.events",
+        "n|rel|record.events",
+        "n|type|record.events",
+        "n|rel|record.events_pkey"
+      ],
+      "reads": ["n|sch|record"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "record", "images"],
+      "writes": [
+        "s|tbl|record.images",
+        "n|tbl|record.images",
+        "e|tbl|record.images",
+        "n|rel|record.images",
+        "n|type|record.images",
+        "n|rel|record.images_pkey"
+      ],
+      "reads": ["n|sch|record"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "record", "events", "events_logical_key"],
+      "writes": [
+        "s|idx|record.events_logical_key",
+        "n|idx|record.events_logical_key",
+        "e|idx|record.events_logical_key",
+        "n|rel|record.events_logical_key"
+      ],
+      "reads": [
+        "n|tbl|record.events",
+        "n|sch|record",
+        "n|col|record.events.execution_id",
+        "n|col|record.events.step_name",
+        "n|col|record.events.type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "record", "events", "events_call"],
+      "writes": [
+        "s|idx|record.events_call",
+        "n|idx|record.events_call",
+        "e|idx|record.events_call",
+        "n|rel|record.events_call"
+      ],
+      "reads": ["n|tbl|record.events", "n|sch|record", "n|col|record.events.call_id", "n|col|record.events.type"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "record", "events", "events_job_position"],
+      "writes": [
+        "s|idx|record.events_job_position",
+        "n|idx|record.events_job_position",
+        "e|idx|record.events_job_position",
+        "n|rel|record.events_job_position"
+      ],
+      "reads": ["n|tbl|record.events", "n|sch|record", "n|col|record.events.job_id", "n|col|record.events.position"]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "archive",
+      "entityType": "schemas"
+    },
+    {
+      "name": "auth",
+      "entityType": "schemas"
+    },
+    {
+      "name": "cluster",
+      "entityType": "schemas"
+    },
+    {
+      "name": "memory",
+      "entityType": "schemas"
+    },
+    {
+      "name": "projection",
+      "entityType": "schemas"
+    },
+    {
+      "name": "record",
+      "entityType": "schemas"
+    },
+    {
+      "name": "settings",
+      "entityType": "schemas"
+    },
+    {
+      "name": "sim",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "projection",
+      "name": "energy",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "projection",
+      "name": "jobs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "projection",
+      "name": "judged_pool",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "projection",
+      "name": "ladder",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "projection",
+      "name": "queue",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "record",
+      "name": "events",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "record",
+      "name": "images",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "working_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "level",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "purpose",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "decisions",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "calls",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "cost_micro_usd",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "job_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "submitter_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "image_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "received_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "level",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "decision",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "decided_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "last_position",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "judged_pool",
+      "name": "job_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "judged_pool",
+      "name": "kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "judged_pool",
+      "name": "verdict",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "judged_pool",
+      "name": "outcome",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "judged_pool",
+      "name": "judged_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "ladder",
+      "name": "kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "ladder",
+      "name": "earned",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "ladder",
+      "name": "changed_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "ladder",
+      "name": "last_position",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "queue",
+      "name": "working_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "queue",
+      "name": "job_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "queue",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "projection",
+      "table": "queue",
+      "name": "stratum",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "position",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "events_position_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "job_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "execution_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "step_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "call_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "working_day",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "recorded_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "payload",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "media_type",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "bytes",
+      "type": "bytea",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "stored_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "events_logical_key",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "execution_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "step_name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"execution_id\" IS NOT NULL AND \"call_id\" IS NULL",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "events_call",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "call_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"call_id\" IS NOT NULL",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "events_job_position",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "job_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "position",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "projection",
+      "table": "queue",
+      "name": "queue_pkey",
+      "columns": ["working_day", "job_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "projection",
+      "table": "jobs",
+      "name": "jobs_pkey",
+      "columns": ["job_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "projection",
+      "table": "judged_pool",
+      "name": "judged_pool_pkey",
+      "columns": ["job_id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "projection",
+      "table": "ladder",
+      "name": "ladder_pkey",
+      "columns": ["kind"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "events_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "images_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "projection",
+      "table": "energy",
+      "name": "energy_dimensions",
+      "nameExplicit": true,
+      "columns": ["working_day", "kind", "level", "purpose"],
+      "nullsNotDistinct": true,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "projection",
+      "table": "queue",
+      "name": "queue_working_day_position",
+      "nameExplicit": true,
+      "columns": ["working_day", "position"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "record",
+      "table": "events",
+      "name": "events_execution_step_pair",
+      "value": "(\"execution_id\" IS NULL) = (\"step_name\" IS NULL)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "images_id_is_sha256",
+      "value": "\"id\" = encode(sha256(\"bytes\"), 'hex')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "record",
+      "table": "images",
+      "name": "images_media_type",
+      "value": "\"media_type\" IN ('image/jpeg', 'image/png', 'image/webp')",
+      "entityType": "checks"
+    }
+  ]
+}

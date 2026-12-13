@@ -1,0 +1,18 @@
+{
+  "name": "agent-kernel-infra",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/hetzner": "2.0.0-beta.88",
+    "@distilled.cloud/cloudflare": "1.0.0-rc.23",
+    "@effect/platform-bun": "4.2.0",
+    "@effect/platform-node": "4.2.0",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}

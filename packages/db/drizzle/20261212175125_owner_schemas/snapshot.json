@@ -1,0 +1,2838 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "05fe738d-0695-4429-8d4a-bd5735a988dc",
+  "prevIds": ["f023bf4a-4ad1-470b-ba7e-6def5df5950c"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "archive", "precedents"],
+      "writes": [
+        "s|tbl|archive.precedents",
+        "n|tbl|archive.precedents",
+        "e|tbl|archive.precedents",
+        "n|rel|archive.precedents",
+        "n|type|archive.precedents",
+        "n|rel|archive.archived_precedents_pkey"
+      ],
+      "reads": ["n|sch|archive"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "auth", "sessions"],
+      "writes": [
+        "s|tbl|auth.sessions",
+        "n|tbl|auth.sessions",
+        "e|tbl|auth.sessions",
+        "n|rel|auth.sessions",
+        "n|type|auth.sessions",
+        "n|rel|auth.sessions_pkey",
+        "n|rel|auth.sessions_token_hash_key"
+      ],
+      "reads": ["n|sch|auth"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "auth", "users"],
+      "writes": [
+        "s|tbl|auth.users",
+        "n|tbl|auth.users",
+        "e|tbl|auth.users",
+        "n|rel|auth.users",
+        "n|type|auth.users",
+        "n|rel|auth.users_pkey"
+      ],
+      "reads": ["n|sch|auth"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "memory", "merges"],
+      "writes": [
+        "s|tbl|memory.merges",
+        "n|tbl|memory.merges",
+        "e|tbl|memory.merges",
+        "n|rel|memory.merges",
+        "n|type|memory.merges",
+        "n|rel|memory.merges_pkey"
+      ],
+      "reads": ["n|sch|memory"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "memory", "precedents"],
+      "writes": [
+        "s|tbl|memory.precedents",
+        "n|tbl|memory.precedents",
+        "e|tbl|memory.precedents",
+        "n|rel|memory.precedents",
+        "n|type|memory.precedents",
+        "n|rel|memory.precedents_pkey"
+      ],
+      "reads": ["n|sch|memory"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "memory", "proposals"],
+      "writes": [
+        "s|tbl|memory.proposals",
+        "n|tbl|memory.proposals",
+        "e|tbl|memory.proposals",
+        "n|rel|memory.proposals",
+        "n|type|memory.proposals",
+        "n|rel|memory.proposals_pkey"
+      ],
+      "reads": ["n|sch|memory"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "memory", "reviews"],
+      "writes": [
+        "s|tbl|memory.reviews",
+        "n|tbl|memory.reviews",
+        "e|tbl|memory.reviews",
+        "n|rel|memory.reviews",
+        "n|type|memory.reviews",
+        "n|rel|memory.reviews_pkey",
+        "n|rel|memory.reviews_approval_key"
+      ],
+      "reads": ["n|sch|memory"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "memory", "versions"],
+      "writes": [
+        "s|tbl|memory.versions",
+        "n|tbl|memory.versions",
+        "e|tbl|memory.versions",
+        "n|rel|memory.versions",
+        "n|type|memory.versions",
+        "n|rel|memory.versions_pkey",
+        "n|rel|memory.versions_number_key"
+      ],
+      "reads": ["n|sch|memory"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "settings", "bundle_versions"],
+      "writes": [
+        "s|tbl|settings.bundle_versions",
+        "n|tbl|settings.bundle_versions",
+        "e|tbl|settings.bundle_versions",
+        "n|rel|settings.bundle_versions",
+        "n|type|settings.bundle_versions",
+        "n|rel|settings.bundle_versions_pkey",
+        "n|rel|settings.bundle_versions_number_key"
+      ],
+      "reads": ["n|sch|settings"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "settings", "confirmations"],
+      "writes": [
+        "s|tbl|settings.confirmations",
+        "n|tbl|settings.confirmations",
+        "e|tbl|settings.confirmations",
+        "n|rel|settings.confirmations",
+        "n|type|settings.confirmations",
+        "n|rel|settings.confirmations_pkey"
+      ],
+      "reads": ["n|sch|settings"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "settings", "operator_changes"],
+      "writes": [
+        "s|tbl|settings.operator_changes",
+        "n|tbl|settings.operator_changes",
+        "e|tbl|settings.operator_changes",
+        "n|rel|settings.operator_changes",
+        "n|type|settings.operator_changes",
+        "n|rel|settings.operator_changes_pkey",
+        "n|rel|settings.operator_changes_id_proposer"
+      ],
+      "reads": ["n|sch|settings"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "settings", "policy_versions"],
+      "writes": [
+        "s|tbl|settings.policy_versions",
+        "n|tbl|settings.policy_versions",
+        "e|tbl|settings.policy_versions",
+        "n|rel|settings.policy_versions",
+        "n|type|settings.policy_versions",
+        "n|rel|settings.policy_versions_pkey"
+      ],
+      "reads": ["n|sch|settings"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "settings", "price_lists"],
+      "writes": [
+        "s|tbl|settings.price_lists",
+        "n|tbl|settings.price_lists",
+        "e|tbl|settings.price_lists",
+        "n|rel|settings.price_lists",
+        "n|type|settings.price_lists",
+        "n|rel|settings.price_lists_pkey"
+      ],
+      "reads": ["n|sch|settings"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "settings", "promotions"],
+      "writes": [
+        "s|tbl|settings.promotions",
+        "n|tbl|settings.promotions",
+        "e|tbl|settings.promotions",
+        "n|rel|settings.promotions",
+        "n|type|settings.promotions",
+        "n|rel|settings.promotions_pkey"
+      ],
+      "reads": ["n|sch|settings"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "sim", "right_answers"],
+      "writes": [
+        "s|tbl|sim.right_answers",
+        "n|tbl|sim.right_answers",
+        "e|tbl|sim.right_answers",
+        "n|rel|sim.right_answers",
+        "n|type|sim.right_answers",
+        "n|rel|sim.right_answers_pkey",
+        "n|rel|sim.right_answers_image_id_key"
+      ],
+      "reads": ["n|sch|sim"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "auth", "users", "users_name_lower"],
+      "writes": [
+        "s|idx|auth.users_name_lower",
+        "n|idx|auth.users_name_lower",
+        "e|idx|auth.users_name_lower",
+        "n|rel|auth.users_name_lower"
+      ],
+      "reads": ["n|tbl|auth.users", "n|sch|auth"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "memory", "precedents", "precedents_kind_version"],
+      "writes": [
+        "s|idx|memory.precedents_kind_version",
+        "n|idx|memory.precedents_kind_version",
+        "e|idx|memory.precedents_kind_version",
+        "n|rel|memory.precedents_kind_version"
+      ],
+      "reads": [
+        "n|tbl|memory.precedents",
+        "n|sch|memory",
+        "n|col|memory.precedents.kind",
+        "n|col|memory.precedents.version_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "archive", "precedents"],
+      "writes": [
+        "s|fk|archive.precedents.archived_precedents_version_fk",
+        "n|fk|archive.precedents.archived_precedents_version_fk",
+        "e|fk|archive.precedents.archived_precedents_version_fk",
+        "n|con|archive.precedents.archived_precedents_version_fk"
+      ],
+      "reads": [
+        "n|tbl|archive.precedents",
+        "n|sch|archive",
+        "n|tbl|memory.versions",
+        "n|sch|memory",
+        "n|col|archive.precedents.version_id",
+        "n|col|memory.versions.id",
+        "e|uniqueness|memory.versions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "archive", "precedents"],
+      "writes": [
+        "s|fk|archive.precedents.archived_precedents_review_fk",
+        "n|fk|archive.precedents.archived_precedents_review_fk",
+        "e|fk|archive.precedents.archived_precedents_review_fk",
+        "n|con|archive.precedents.archived_precedents_review_fk"
+      ],
+      "reads": [
+        "n|tbl|archive.precedents",
+        "n|sch|archive",
+        "n|tbl|memory.reviews",
+        "n|sch|memory",
+        "n|col|archive.precedents.review_id",
+        "n|col|memory.reviews.id",
+        "e|uniqueness|memory.reviews.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "archive", "precedents"],
+      "writes": [
+        "s|fk|archive.precedents.archived_precedents_merge_fk",
+        "n|fk|archive.precedents.archived_precedents_merge_fk",
+        "e|fk|archive.precedents.archived_precedents_merge_fk",
+        "n|con|archive.precedents.archived_precedents_merge_fk"
+      ],
+      "reads": [
+        "n|tbl|archive.precedents",
+        "n|sch|archive",
+        "n|tbl|memory.merges",
+        "n|sch|memory",
+        "n|col|archive.precedents.merge_id",
+        "n|col|memory.merges.id",
+        "e|uniqueness|memory.merges.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "auth", "sessions"],
+      "writes": [
+        "s|fk|auth.sessions.sessions_user_fk",
+        "n|fk|auth.sessions.sessions_user_fk",
+        "e|fk|auth.sessions.sessions_user_fk",
+        "n|con|auth.sessions.sessions_user_fk"
+      ],
+      "reads": [
+        "n|tbl|auth.sessions",
+        "n|sch|auth",
+        "n|tbl|auth.users",
+        "n|sch|auth",
+        "n|col|auth.sessions.user_id",
+        "n|col|auth.users.id",
+        "e|uniqueness|auth.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "memory", "merges"],
+      "writes": [
+        "s|fk|memory.merges.merges_version_fk",
+        "n|fk|memory.merges.merges_version_fk",
+        "e|fk|memory.merges.merges_version_fk",
+        "n|con|memory.merges.merges_version_fk"
+      ],
+      "reads": [
+        "n|tbl|memory.merges",
+        "n|sch|memory",
+        "n|tbl|memory.versions",
+        "n|sch|memory",
+        "n|col|memory.merges.version_id",
+        "n|col|memory.versions.id",
+        "e|uniqueness|memory.versions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "memory", "merges"],
+      "writes": [
+        "s|fk|memory.merges.merges_approving_review_fk",
+        "n|fk|memory.merges.merges_approving_review_fk",
+        "e|fk|memory.merges.merges_approving_review_fk",
+        "n|con|memory.merges.merges_approving_review_fk"
+      ],
+      "reads": [
+        "n|tbl|memory.merges",
+        "n|sch|memory",
+        "n|tbl|memory.reviews",
+        "n|sch|memory",
+        "n|col|memory.merges.review_id",
+        "n|col|memory.merges.review_subject",
+        "n|col|memory.merges.id",
+        "n|col|memory.merges.review_approve",
+        "n|col|memory.reviews.id",
+        "n|col|memory.reviews.subject",
+        "n|col|memory.reviews.subject_id",
+        "n|col|memory.reviews.approve",
+        "e|uniqueness|memory.reviews.approve.id.subject.subject_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "memory", "precedents"],
+      "writes": [
+        "s|fk|memory.precedents.precedents_version_fk",
+        "n|fk|memory.precedents.precedents_version_fk",
+        "e|fk|memory.precedents.precedents_version_fk",
+        "n|con|memory.precedents.precedents_version_fk"
+      ],
+      "reads": [
+        "n|tbl|memory.precedents",
+        "n|sch|memory",
+        "n|tbl|memory.versions",
+        "n|sch|memory",
+        "n|col|memory.precedents.version_id",
+        "n|col|memory.versions.id",
+        "e|uniqueness|memory.versions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "memory", "precedents"],
+      "writes": [
+        "s|fk|memory.precedents.precedents_approving_review_fk",
+        "n|fk|memory.precedents.precedents_approving_review_fk",
+        "e|fk|memory.precedents.precedents_approving_review_fk",
+        "n|con|memory.precedents.precedents_approving_review_fk"
+      ],
+      "reads": [
+        "n|tbl|memory.precedents",
+        "n|sch|memory",
+        "n|tbl|memory.reviews",
+        "n|sch|memory",
+        "n|col|memory.precedents.review_id",
+        "n|col|memory.precedents.review_subject",
+        "n|col|memory.precedents.source_id",
+        "n|col|memory.precedents.review_approve",
+        "n|col|memory.reviews.id",
+        "n|col|memory.reviews.subject",
+        "n|col|memory.reviews.subject_id",
+        "n|col|memory.reviews.approve",
+        "e|uniqueness|memory.reviews.approve.id.subject.subject_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "settings", "bundle_versions"],
+      "writes": [
+        "s|fk|settings.bundle_versions.bundle_versions_memory_version_fk",
+        "n|fk|settings.bundle_versions.bundle_versions_memory_version_fk",
+        "e|fk|settings.bundle_versions.bundle_versions_memory_version_fk",
+        "n|con|settings.bundle_versions.bundle_versions_memory_version_fk"
+      ],
+      "reads": [
+        "n|tbl|settings.bundle_versions",
+        "n|sch|settings",
+        "n|tbl|memory.versions",
+        "n|sch|memory",
+        "n|col|settings.bundle_versions.memory_version_id",
+        "n|col|memory.versions.id",
+        "e|uniqueness|memory.versions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "settings", "bundle_versions"],
+      "writes": [
+        "s|fk|settings.bundle_versions.bundle_versions_change_fk",
+        "n|fk|settings.bundle_versions.bundle_versions_change_fk",
+        "e|fk|settings.bundle_versions.bundle_versions_change_fk",
+        "n|con|settings.bundle_versions.bundle_versions_change_fk"
+      ],
+      "reads": [
+        "n|tbl|settings.bundle_versions",
+        "n|sch|settings",
+        "n|tbl|settings.operator_changes",
+        "n|sch|settings",
+        "n|col|settings.bundle_versions.change_id",
+        "n|col|settings.operator_changes.id",
+        "e|uniqueness|settings.operator_changes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "settings", "confirmations"],
+      "writes": [
+        "s|fk|settings.confirmations.confirmations_change_proposer_fk",
+        "n|fk|settings.confirmations.confirmations_change_proposer_fk",
+        "e|fk|settings.confirmations.confirmations_change_proposer_fk",
+        "n|con|settings.confirmations.confirmations_change_proposer_fk"
+      ],
+      "reads": [
+        "n|tbl|settings.confirmations",
+        "n|sch|settings",
+        "n|tbl|settings.operator_changes",
+        "n|sch|settings",
+        "n|col|settings.confirmations.change_id",
+        "n|col|settings.confirmations.proposer",
+        "n|col|settings.operator_changes.id",
+        "n|col|settings.operator_changes.proposer",
+        "e|uniqueness|settings.operator_changes.id.proposer"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "settings", "price_lists"],
+      "writes": [
+        "s|fk|settings.price_lists.price_lists_change_fk",
+        "n|fk|settings.price_lists.price_lists_change_fk",
+        "e|fk|settings.price_lists.price_lists_change_fk",
+        "n|con|settings.price_lists.price_lists_change_fk"
+      ],
+      "reads": [
+        "n|tbl|settings.price_lists",
+        "n|sch|settings",
+        "n|tbl|settings.operator_changes",
+        "n|sch|settings",
+        "n|col|settings.price_lists.change_id",
+        "n|col|settings.operator_changes.id",
+        "e|uniqueness|settings.operator_changes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "settings", "promotions"],
+      "writes": [
+        "s|fk|settings.promotions.promotions_bundle_version_fk",
+        "n|fk|settings.promotions.promotions_bundle_version_fk",
+        "e|fk|settings.promotions.promotions_bundle_version_fk",
+        "n|con|settings.promotions.promotions_bundle_version_fk"
+      ],
+      "reads": [
+        "n|tbl|settings.promotions",
+        "n|sch|settings",
+        "n|tbl|settings.bundle_versions",
+        "n|sch|settings",
+        "n|col|settings.promotions.bundle_version_id",
+        "n|col|settings.bundle_versions.id",
+        "e|uniqueness|settings.bundle_versions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "settings", "promotions"],
+      "writes": [
+        "s|fk|settings.promotions.promotions_approving_review_fk",
+        "n|fk|settings.promotions.promotions_approving_review_fk",
+        "e|fk|settings.promotions.promotions_approving_review_fk",
+        "n|con|settings.promotions.promotions_approving_review_fk"
+      ],
+      "reads": [
+        "n|tbl|settings.promotions",
+        "n|sch|settings",
+        "n|tbl|memory.reviews",
+        "n|sch|memory",
+        "n|col|settings.promotions.review_id",
+        "n|col|settings.promotions.review_subject",
+        "n|col|settings.promotions.id",
+        "n|col|settings.promotions.review_approve",
+        "n|col|memory.reviews.id",
+        "n|col|memory.reviews.subject",
+        "n|col|memory.reviews.subject_id",
+        "n|col|memory.reviews.approve",
+        "e|uniqueness|memory.reviews.approve.id.subject.subject_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "name": "precedents",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "name": "sessions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "name": "users",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "name": "merges",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "name": "precedents",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "name": "proposals",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "name": "reviews",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "name": "versions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "name": "bundle_versions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "name": "confirmations",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "name": "operator_changes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "name": "policy_versions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "name": "price_lists",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "name": "promotions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "name": "right_answers",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "version_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "review_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "merge_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "archived_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "role",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "password_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "version_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "review_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "review_subject",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'merge'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "review_approve",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "committed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "version_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "review_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "review_subject",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "source_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "review_approve",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "committed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "job_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "producer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "proposed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "subject",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "subject_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "producer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviewer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "approve",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviewed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "working_day",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "memory_version_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "change_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "change_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "proposer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "confirmer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "why",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "confirmed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "setting",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "value",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "proposer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "why",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "loosens",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "working_day",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "proposed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "applied_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "sent_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "working_day",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "received_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "price_lists",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "price_lists",
+        "name": "change_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "price_lists",
+        "name": "content",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "price_lists",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "bundle_version_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "kinds",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "review_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "review_subject",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'promotion'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "review_approve",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "signed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "image_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "answer",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "users_name_lower",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "lower(\"name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_kind_version",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "kind",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "version_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "archived_precedents_version_fk",
+        "nameExplicit": true,
+        "columns": ["version_id"],
+        "schemaTo": "memory",
+        "tableTo": "versions",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "archived_precedents_review_fk",
+        "nameExplicit": true,
+        "columns": ["review_id"],
+        "schemaTo": "memory",
+        "tableTo": "reviews",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "archived_precedents_merge_fk",
+        "nameExplicit": true,
+        "columns": ["merge_id"],
+        "schemaTo": "memory",
+        "tableTo": "merges",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "sessions_user_fk",
+        "nameExplicit": true,
+        "columns": ["user_id"],
+        "schemaTo": "auth",
+        "tableTo": "users",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "merges_version_fk",
+        "nameExplicit": true,
+        "columns": ["version_id"],
+        "schemaTo": "memory",
+        "tableTo": "versions",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "merges_approving_review_fk",
+        "nameExplicit": true,
+        "columns": ["review_id", "review_subject", "id", "review_approve"],
+        "schemaTo": "memory",
+        "tableTo": "reviews",
+        "columnsTo": ["id", "subject", "subject_id", "approve"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_version_fk",
+        "nameExplicit": true,
+        "columns": ["version_id"],
+        "schemaTo": "memory",
+        "tableTo": "versions",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_approving_review_fk",
+        "nameExplicit": true,
+        "columns": ["review_id", "review_subject", "source_id", "review_approve"],
+        "schemaTo": "memory",
+        "tableTo": "reviews",
+        "columnsTo": ["id", "subject", "subject_id", "approve"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "bundle_versions_memory_version_fk",
+        "nameExplicit": true,
+        "columns": ["memory_version_id"],
+        "schemaTo": "memory",
+        "tableTo": "versions",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "bundle_versions_change_fk",
+        "nameExplicit": true,
+        "columns": ["change_id"],
+        "schemaTo": "settings",
+        "tableTo": "operator_changes",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "confirmations_change_proposer_fk",
+        "nameExplicit": true,
+        "columns": ["change_id", "proposer"],
+        "schemaTo": "settings",
+        "tableTo": "operator_changes",
+        "columnsTo": ["id", "proposer"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "price_lists",
+        "name": "price_lists_change_fk",
+        "nameExplicit": true,
+        "columns": ["change_id"],
+        "schemaTo": "settings",
+        "tableTo": "operator_changes",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "promotions_bundle_version_fk",
+        "nameExplicit": true,
+        "columns": ["bundle_version_id"],
+        "schemaTo": "settings",
+        "tableTo": "bundle_versions",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "promotions_approving_review_fk",
+        "nameExplicit": true,
+        "columns": ["review_id", "review_subject", "id", "review_approve"],
+        "schemaTo": "memory",
+        "tableTo": "reviews",
+        "columnsTo": ["id", "subject", "subject_id", "approve"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "archive",
+        "table": "precedents",
+        "name": "archived_precedents_pkey",
+        "columns": ["id"],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "sessions_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "users_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "merges_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "proposals_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviews_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "versions_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "bundle_versions_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "confirmations_pkey",
+        "columns": ["change_id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "operator_changes_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "policy_versions_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "price_lists",
+        "name": "price_lists_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "promotions_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "right_answers_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "sessions_token_hash_key",
+        "nameExplicit": true,
+        "columns": ["token_hash"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviews_approval_key",
+        "nameExplicit": true,
+        "columns": ["id", "subject", "subject_id", "approve"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "versions_number_key",
+        "nameExplicit": true,
+        "columns": ["number"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "bundle_versions_number_key",
+        "nameExplicit": true,
+        "columns": ["number"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "operator_changes_id_proposer",
+        "nameExplicit": true,
+        "columns": ["id", "proposer"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "sim",
+        "table": "right_answers",
+        "name": "right_answers_image_id_key",
+        "nameExplicit": true,
+        "columns": ["image_id"],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "users",
+        "name": "users_role",
+        "value": "\"role\" IN ('employee', 'finance', 'operator')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "merges_review_subject",
+        "value": "\"review_subject\" = 'merge'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "merges",
+        "name": "merges_review_approve",
+        "value": "\"review_approve\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_review_subject",
+        "value": "\"review_subject\" IN ('precedent', 'merge')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_review_approve",
+        "value": "\"review_approve\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "proposals",
+        "name": "proposals_producer_party",
+        "value": "\"producer\" ~ '^(run:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviews_subject",
+        "value": "\"subject\" IN ('precedent', 'merge', 'promotion')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviews_producer_party",
+        "value": "\"producer\" ~ '^(user:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|run:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|bootstrap)$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviews_reviewer_party",
+        "value": "\"reviewer\" ~ '^(user:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|rule:[a-z][a-z0-9-]*)$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "reviews",
+        "name": "reviews_reviewer_is_not_producer",
+        "value": "\"reviewer\" <> \"producer\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "versions",
+        "name": "versions_number",
+        "value": "\"number\" >= 1",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "bundle_versions",
+        "name": "bundle_versions_number",
+        "value": "\"number\" >= 1",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "confirmations_confirmer_party",
+        "value": "\"confirmer\" ~ '^(user:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "confirmations",
+        "name": "confirmations_confirmer_is_not_proposer",
+        "value": "\"confirmer\" <> \"proposer\"",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "operator_changes_proposer_party",
+        "value": "\"proposer\" ~ '^(user:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|bootstrap)$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "operator_changes",
+        "name": "operator_changes_why",
+        "value": "\"why\" <> ''",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "policy_versions",
+        "name": "policy_versions_sent_by_party",
+        "value": "\"sent_by\" ~ '^(user:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|bootstrap)$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "promotions_review_subject",
+        "value": "\"review_subject\" = 'promotion'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "settings",
+        "table": "promotions",
+        "name": "promotions_review_approve",
+        "value": "\"review_approve\"",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

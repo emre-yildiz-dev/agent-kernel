@@ -1,0 +1,30 @@
+{
+  "name": "agent-kernel",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "lint": "biome check .",
+    "lint-fix": "biome check --write .",
+    "test": "vitest run --project=unit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@effect/tsgo": "0.74.1",
+    "@effect/vitest": "4.2.0",
+    "@types/bun": "1.4.5",
+    "@vitest/coverage-v8": "5.1.1",
+    "happy-dom": "20.14.5",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vite-tsconfig-paths": "6.1.1",
+    "vitest": "5.1.1"
+  }
+}

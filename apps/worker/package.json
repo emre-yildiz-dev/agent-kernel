@@ -1,0 +1,27 @@
+{
+  "name": "@kernel/worker",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The only runner: workflow handlers, crons, providers",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@kernel/config": "workspace:*",
+    "@kernel/db": "workspace:*",
+    "@kernel/domain": "workspace:*",
+    "@kernel/durable": "workspace:*",
+    "@kernel/kernel": "workspace:*",
+    "@kernel/observability": "workspace:*",
+    "@kernel/receipts": "workspace:*",
+    "@kernel/sim": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*"
+  }
+}

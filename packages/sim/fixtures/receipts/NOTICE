@@ -1,0 +1,58 @@
+Example receipt photos: attribution and licence
+=================================================
+
+The images in this folder are test fixtures only. Nothing in the seed, the drill
+or the receipts command reads them. manifest.json beside this file lists every
+image with its source, author, licence, size and SHA-256.
+Their tax numbers, receipt numbers and dates are blurred. On real providers a
+walk ends in a hand-off: the student invents the date, the field check refuses
+it (0.20 to 0.25), and the teacher's extraction is MalformedOutput. These
+fixtures never reach a decision.
+
+Source
+------
+
+Dataset:   CORD v2, a Consolidated Receipt Dataset for Post-OCR Parsing
+Publisher: Clova AI Research, NAVER
+Sources:   https://github.com/clovaai/cord
+           https://huggingface.co/datasets/naver-clova-ix/cord-v2
+Paper:     https://openreview.net/pdf?id=SJl3z659UH
+Licence:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+
+The licence was read at both sources on 2026-12-13: the dataset's README on
+GitHub states "This work is licensed under a Creative Commons Attribution 4.0
+International License", and its Hugging Face card declares license: cc-by-4.0.
+
+Citation, as the dataset's README gives it:
+
+  @article{park2019cord,
+    title={CORD: A Consolidated Receipt Dataset for Post-OCR Parsing},
+    author={Park, Seunghyun and Shin, Seung and Lee, Bado and Lee, Junyeop and Surh, Jaeheung and Seo, Minjoon and Lee, Hwalsuk}
+    booktitle={Document Intelligence Workshop at Neural Information Processing Systems}
+    year={2019}
+  }
+
+Images
+------
+
+cord-test-001.png        CORD v2, test split, row 1
+cord-test-002.png        CORD v2, test split, row 2
+cord-test-007.png        CORD v2, test split, row 7
+cord-test-009.png        CORD v2, test split, row 9
+cord-test-041.png        CORD v2, test split, row 41
+cord-test-084.png        CORD v2, test split, row 84
+cord-validation-061.png  CORD v2, validation split, row 61 (a refusal case: a side over the Inbox's bound)
+
+Each: "<file>" from CORD v2 by Clova AI Research, NAVER, licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Changes
+-------
+
+The images were selected from the dataset; their bytes are the dataset's bytes.
+Each was checked for metadata (EXIF, GPS, device, software and any other
+ancillary PNG chunk): none was present, so nothing was stripped. The fields the
+dataset blurred were blurred by its publishers before release; nothing was
+masked or edited here. Images that showed a person's name, card digits, a phone
+number, a loyalty or tax number or a signature were left out.

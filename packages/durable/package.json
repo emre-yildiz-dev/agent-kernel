@@ -1,0 +1,23 @@
+{
+  "name": "@kernel/durable",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cluster wiring and the durable helpers",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@effect/sql-pg": "4.2.0",
+    "@kernel/config": "workspace:*",
+    "@kernel/db": "workspace:*",
+    "@kernel/observability": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*"
+  }
+}

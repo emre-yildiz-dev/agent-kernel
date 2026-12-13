@@ -1,0 +1,21 @@
+{
+  "name": "@kernel/auth",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Users, three roles, sessions",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kernel/config": "workspace:*",
+    "@kernel/db": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*"
+  }
+}

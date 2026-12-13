@@ -1,0 +1,13 @@
+coverage/
+*.tsbuildinfo
+.tsbuildinfo/
+node_modules/
+.DS_Store
+tmp/
+dist/
+build/
+.direnv/
+.idea/
+.env
+.env.local
+.env.*.local

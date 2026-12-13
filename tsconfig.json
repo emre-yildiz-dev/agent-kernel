@@ -1,0 +1,54 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [],
+  "references": [
+    {
+      "path": "packages/domain"
+    },
+    {
+      "path": "packages/config"
+    },
+    {
+      "path": "packages/db"
+    },
+    {
+      "path": "packages/durable"
+    },
+    {
+      "path": "packages/observability"
+    },
+    {
+      "path": "packages/auth"
+    },
+    {
+      "path": "packages/agents"
+    },
+    {
+      "path": "packages/receipts"
+    },
+    {
+      "path": "packages/kernel"
+    },
+    {
+      "path": "packages/sim"
+    },
+    {
+      "path": "packages/test-utils"
+    },
+    {
+      "path": "apps/server"
+    },
+    {
+      "path": "apps/worker"
+    },
+    {
+      "path": "apps/web"
+    },
+    {
+      "path": "apps/cli"
+    },
+    {
+      "path": "scripts"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@kernel/test-utils",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fresh database per test file, fixtures",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/vitest": "4.2.0",
+    "@kernel/config": "workspace:*",
+    "@kernel/db": "workspace:*",
+    "@kernel/domain": "workspace:*",
+    "@kernel/receipts": "workspace:*",
+    "@kernel/sim": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5",
+    "effect": "4.2.0",
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../packages/config/tsconfig.src.json"
+    },
+    {
+      "path": "../../packages/db/tsconfig.src.json"
+    },
+    {
+      "path": "../../packages/observability/tsconfig.src.json"
+    }
+  ],
+  "compilerOptions": {
+    "types": ["bun"],
+    "outDir": "build/src",
+    "tsBuildInfoFile": ".tsbuildinfo/src.tsbuildinfo",
+    "rootDir": "src"
+  }
+}

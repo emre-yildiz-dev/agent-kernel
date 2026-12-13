@@ -1,0 +1,46 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "872e9751-4033-4617-9c23-4b5f42d5bd6b",
+  "prevIds": ["2c323692-b219-421b-8305-0191f554a21a"],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "record", "events", "events_one_outcome"],
+      "writes": [
+        "s|idx|record.events_one_outcome",
+        "n|idx|record.events_one_outcome",
+        "e|idx|record.events_one_outcome",
+        "n|rel|record.events_one_outcome"
+      ],
+      "reads": ["n|tbl|record.events", "n|sch|record", "n|col|record.events.job_id"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "record",
+        "table": "events",
+        "name": "events_one_outcome",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "job_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"type\" IN ('DecisionIssued', 'HandedOff')",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

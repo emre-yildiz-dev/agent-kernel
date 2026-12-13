@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "events_one_outcome" ON "record"."events" ("job_id") WHERE "type" IN ('DecisionIssued', 'HandedOff');

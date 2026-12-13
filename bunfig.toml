@@ -1,0 +1,9 @@
+[install]
+# Exact versions only: `bun add` writes no `^` or `~`. scripts/check-pins.ts enforces it.
+exact = true
+
+[test]
+# Nothing here limits `bun test` to `*.bun.test.ts`: a plain `bun test` also collects the vitest suites, which
+# vitest runs. Use `just test-bun`, which passes only the `*.bun.test.ts` files (tests that need the Bun runtime).
+# Vendored sources and installed packages are never collected.
+pathIgnorePatterns = ["repos/**", "node_modules/**", "**/node_modules/**"]

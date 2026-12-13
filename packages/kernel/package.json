@@ -1,0 +1,33 @@
+{
+  "name": "@kernel/kernel",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rules, record, gateway, memory, settings, inbox, outbox, calendar, workflows",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/credential-providers": "3.1175.0",
+    "@effect/ai-amazon-bedrock": "4.2.0",
+    "@effect/ai-openai-compat": "4.2.0",
+    "@effect/ai-typesafe": "4.2.0",
+    "@effect/sql-pg": "4.2.0",
+    "@kernel/agents": "workspace:*",
+    "@kernel/config": "workspace:*",
+    "@kernel/db": "workspace:*",
+    "@kernel/domain": "workspace:*",
+    "@kernel/durable": "workspace:*",
+    "@kernel/observability": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@kernel/test-utils": "workspace:*",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1"
+  }
+}

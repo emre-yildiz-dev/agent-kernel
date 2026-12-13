@@ -1,0 +1,16 @@
+{
+  "name": "@kernel/receipts",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The receipt pack: item, field, policy, blind form and bundle Schemas, defaults, the pack value",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kernel/domain": "workspace:*",
+    "effect": "4.2.0"
+  }
+}

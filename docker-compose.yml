@@ -1,0 +1,38 @@
+name: agent-kernel
+
+services:
+  postgres:
+    image: postgres:19.0
+    ports:
+      - "127.0.0.1:${KERNEL_PG_PORT:-25432}:5432"
+    environment:
+      POSTGRES_USER: kernel
+      POSTGRES_PASSWORD: kernel
+      POSTGRES_DB: kernel
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kernel -d kernel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+      start_interval: 1s
+
+  grafana:
+    image: grafana/otel-lgtm:0.43.0
+    ports:
+      - "127.0.0.1:${KERNEL_GRAFANA_PORT:-23000}:3000"
+      - "127.0.0.1:${KERNEL_OTLP_HTTP_PORT:-24318}:4318"
+      - "127.0.0.1:${KERNEL_OTLP_GRPC_PORT:-24317}:4317"
+    # The image's own script: it checks a ready file and each component's ready endpoint from inside the container.
+    healthcheck:
+      test: ["CMD", "/otel-lgtm/docker/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
+      start_interval: 2s
+
+volumes:
+  pgdata:

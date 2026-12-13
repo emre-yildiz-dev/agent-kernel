@@ -1,0 +1,1 @@
+ALTER TABLE "projection"."judged_pool" ALTER COLUMN "outcome" DROP NOT NULL;

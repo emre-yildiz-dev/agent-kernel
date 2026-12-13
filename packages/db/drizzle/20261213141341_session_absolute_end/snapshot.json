@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "2adcae33-6de5-461c-9213-b28c4f442065",
+  "prevIds": ["2763d6b2-8d7b-4aeb-a310-f3c0647cfc73"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "auth", "sessions", "absolute_expires_at"],
+      "writes": [
+        "s|col|auth.sessions.absolute_expires_at",
+        "n|col|auth.sessions.absolute_expires_at",
+        "e|col|auth.sessions.absolute_expires_at"
+      ],
+      "reads": ["n|tbl|auth.sessions", "n|sch|auth"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "auth",
+        "table": "sessions",
+        "name": "absolute_expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

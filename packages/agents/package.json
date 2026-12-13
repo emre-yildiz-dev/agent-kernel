@@ -1,0 +1,19 @@
+{
+  "name": "@kernel/agents",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The agent identities as data: input and output Schemas, prompt renderers",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kernel/domain": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*"
+  }
+}

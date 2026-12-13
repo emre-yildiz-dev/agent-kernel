@@ -1,0 +1,22 @@
+{
+  "name": "@kernel/web",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Effect UI: employee chat, finance queue, operator console",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kernel/domain": "workspace:*",
+    "@kernel/receipts": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*",
+    "happy-dom": "20.14.5",
+    "vite": "8.3.8"
+  }
+}

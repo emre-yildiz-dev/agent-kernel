@@ -1,0 +1,33 @@
+{
+  "name": "@kernel/observability",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenTelemetry wiring, redacting span processor, kernel metrics",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/opentelemetry": "4.2.0",
+    "@effect/sql-pg": "4.2.0",
+    "@kernel/config": "workspace:*",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/core": "3.1.1",
+    "@opentelemetry/exporter-logs-otlp-http": "0.301.2",
+    "@opentelemetry/exporter-metrics-otlp-http": "0.301.2",
+    "@opentelemetry/exporter-trace-otlp-http": "0.301.2",
+    "@opentelemetry/host-metrics": "0.40.0",
+    "@opentelemetry/resources": "3.1.1",
+    "@opentelemetry/sdk-logs": "3.1.1",
+    "@opentelemetry/sdk-metrics": "3.1.1",
+    "@opentelemetry/sdk-trace": "3.1.1",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/db": "workspace:*",
+    "@kernel/test-utils": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5"
+  }
+}

@@ -1,0 +1,2 @@
+ALTER TABLE "memory"."precedents" ADD COLUMN "retired_version_id" uuid;--> statement-breakpoint
+ALTER TABLE "memory"."precedents" ADD CONSTRAINT "precedents_retired_version_fk" FOREIGN KEY ("retired_version_id") REFERENCES "memory"."versions"("id");

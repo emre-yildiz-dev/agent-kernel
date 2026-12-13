@@ -1,0 +1,24 @@
+{
+  "name": "@kernel/db",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Drizzle schemas by owner, migrations and the Db layer",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/sql-pg": "4.2.0",
+    "@kernel/config": "workspace:*",
+    "drizzle-orm": "1.0.0-rc.5",
+    "effect": "4.2.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "1.0.0-rc.5"
+  }
+}

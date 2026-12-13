@@ -1,0 +1,26 @@
+{
+  "name": "@kernel/cli",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Command-line entry point: one file per command",
+  "scripts": {
+    "check": "effect-tsgo tsc -b tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@kernel/auth": "workspace:*",
+    "@kernel/config": "workspace:*",
+    "@kernel/db": "workspace:*",
+    "@kernel/domain": "workspace:*",
+    "@kernel/kernel": "workspace:*",
+    "@kernel/receipts": "workspace:*",
+    "@kernel/sim": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@kernel/test-utils": "workspace:*"
+  }
+}

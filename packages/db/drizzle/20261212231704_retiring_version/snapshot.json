@@ -1,0 +1,72 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "2763d6b2-8d7b-4aeb-a310-f3c0647cfc73",
+  "prevIds": ["872e9751-4033-4617-9c23-4b5f42d5bd6b"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "memory", "precedents", "retired_version_id"],
+      "writes": [
+        "s|col|memory.precedents.retired_version_id",
+        "n|col|memory.precedents.retired_version_id",
+        "e|col|memory.precedents.retired_version_id"
+      ],
+      "reads": ["n|tbl|memory.precedents", "n|sch|memory"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "memory", "precedents"],
+      "writes": [
+        "s|fk|memory.precedents.precedents_retired_version_fk",
+        "n|fk|memory.precedents.precedents_retired_version_fk",
+        "e|fk|memory.precedents.precedents_retired_version_fk",
+        "n|con|memory.precedents.precedents_retired_version_fk"
+      ],
+      "reads": [
+        "n|tbl|memory.precedents",
+        "n|sch|memory",
+        "n|tbl|memory.versions",
+        "n|sch|memory",
+        "n|col|memory.precedents.retired_version_id",
+        "n|col|memory.versions.id",
+        "e|uniqueness|memory.versions.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "retired_version_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "memory",
+        "table": "precedents",
+        "name": "precedents_retired_version_fk",
+        "nameExplicit": true,
+        "columns": ["retired_version_id"],
+        "schemaTo": "memory",
+        "tableTo": "versions",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

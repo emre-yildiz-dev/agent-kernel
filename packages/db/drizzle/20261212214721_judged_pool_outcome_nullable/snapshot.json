@@ -1,0 +1,25 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "2c323692-b219-421b-8305-0191f554a21a",
+  "prevIds": ["05fe738d-0695-4429-8d4a-bd5735a988dc"],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": ["column", "projection", "judged_pool", "outcome"],
+      "writes": ["s|colprop|projection.judged_pool.outcome.notNull"],
+      "reads": ["n|tbl|projection.judged_pool", "n|sch|projection", "n|col|projection.judged_pool.outcome"],
+      "sqlHash": "7d7fa0e7b586646f"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"projection\",\"judged_pool\",\"outcome\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

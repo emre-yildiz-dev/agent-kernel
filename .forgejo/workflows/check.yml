@@ -1,0 +1,40 @@
+# Every push to main and every pull request is checked on the forge's `nix` runner (AD-25 rule 1).
+# The runner is the NixOS host itself: Nix with flakes and a shared /nix/store, no container, no Docker,
+# no database service. Everything else comes from this repository's flake. No secret is read, and no step
+# reaches the box: CI never deploys.
+#
+# `nix flake check` builds every check of `just ci` as a pure derivation (nix/checks.nix) and the four
+# packages. Two things need more than a pure derivation and run as steps: the git form of check-vendor,
+# which reads the history, and the integration lane, against PostgreSQL 19 started from Nix inside the job.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: nix
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history: Nix reads the checkout as a git flake and does not take a shallow clone without
+          # `?shallow=1`, and the git form of scripts/check-vendor.ts reads the subtree squash commits of repos/.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: nix flake check
+        run: nix flake check --print-build-logs
+      # The flake checks the vendored trees in their tree form, without history. The git form also proves each
+      # tree's squash commit (git-subtree-dir and git-subtree-split), which needs the history: it runs here.
+      - name: check-vendor, git form
+        run: nix develop -c bun scripts/check-vendor.ts
+      - name: just setup
+        run: nix develop -c just setup
+      - name: integration tests on PostgreSQL 19
+        run: nix develop -c just test-integration-nix

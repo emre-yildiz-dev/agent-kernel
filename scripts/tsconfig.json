@@ -1,0 +1,57 @@
+{
+  "extends": "../tsconfig.base.json",
+  "include": ["*.ts", "test"],
+  "compilerOptions": {
+    "types": ["bun", "vitest/globals"],
+    "tsBuildInfoFile": ".tsbuildinfo/scripts.tsbuildinfo",
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "references": [
+    {
+      "path": "../apps/cli/tsconfig.src.json"
+    },
+    {
+      "path": "../apps/server/tsconfig.src.json"
+    },
+    {
+      "path": "../apps/web/tsconfig.src.json"
+    },
+    {
+      "path": "../apps/worker/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/agents/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/auth/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/config/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/db/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/domain/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/durable/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/kernel/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/observability/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/receipts/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/sim/tsconfig.src.json"
+    },
+    {
+      "path": "../packages/test-utils/tsconfig.src.json"
+    }
+  ]
+}

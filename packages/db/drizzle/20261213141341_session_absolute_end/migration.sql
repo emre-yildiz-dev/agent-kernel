@@ -1,0 +1,1 @@
+ALTER TABLE "auth"."sessions" ADD COLUMN "absolute_expires_at" timestamp with time zone;

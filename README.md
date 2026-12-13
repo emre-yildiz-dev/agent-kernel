@@ -4,6 +4,8 @@ A proof of concept of the atom-model agent kernel, shown on the receipt case. An
 
 It is a Bun workspace on Effect 4.2.0 (Cluster, durable Workflows, Schema, `effect/ai`, Effect UI) and PostgreSQL 19. [`docs/architecture.md`](docs/architecture.md) is the architecture it was built from; [`AGENTS.md`](AGENTS.md) holds the rules for coding agents and the commands.
 
+The case study behind it, with an interactive drawing of the design, is written up at [An agent kernel, drawn as an atom](https://techmr.org/writing/atom-model-agent-kernel/).
+
 ## What runs where
 
 | Part | Folder | What it does |
